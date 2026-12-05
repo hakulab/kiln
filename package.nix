@@ -35,6 +35,8 @@ rustPlatform.buildRustPackage {
   ];
   buildInputs = [ oniguruma ] ++ lib.optional avifSupport dav1d;
 
+  env.RUSTONIG_SYSTEM_LIBONIG = "1";
+
   nativeCheckInputs = [
     cssCompiler
     git

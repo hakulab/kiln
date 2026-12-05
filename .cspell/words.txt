@@ -23,6 +23,7 @@ kwargs
 libc
 libdav1d
 libiconv
+libonig
 lqip
 luma
 msrv
@@ -40,6 +41,7 @@ raii
 rfind
 rsplit
 rustc
+rustonig
 résumé
 serde
 shfmt
