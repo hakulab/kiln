@@ -14,7 +14,7 @@
   # Inputs
   # ------------------------------------------------------------------------------------------------
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
@@ -115,7 +115,7 @@
               pagefind
               pkg-config
             ])
-            ++ pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.libiconv;
+            ++ pkgs.lib.optional pkgs.stdenv.hostPlatform.isDarwin pkgs.libiconv;
 
             inputsFrom = [ preCommit ];
 
