@@ -23,7 +23,6 @@ kwargs
 libc
 libdav1d
 libiconv
-libonig
 lqip
 luma
 msrv
@@ -31,7 +30,6 @@ nixfmt
 nixos
 nixpkgs
 objc
-onig
 oxalica
 pixiv
 pkgs
@@ -41,7 +39,6 @@ raii
 rfind
 rsplit
 rustc
-rustonig
 résumé
 serde
 shfmt

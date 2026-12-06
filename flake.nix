@@ -112,7 +112,6 @@
               cargo-llvm-cov
               dav1d
               git-cliff
-              oniguruma
               pagefind
               pkg-config
             ])
@@ -120,10 +119,7 @@
 
             inputsFrom = [ preCommit ];
 
-            env = {
-              RUST_BACKTRACE = "1";
-              RUSTONIG_SYSTEM_LIBONIG = "1";
-            };
+            env.RUST_BACKTRACE = "1";
           };
 
           msrv = pkgs.mkShell {
@@ -134,11 +130,8 @@
             ]
             ++ (with pkgs; [
               dav1d
-              oniguruma
               pkg-config
             ]);
-
-            env.RUSTONIG_SYSTEM_LIBONIG = "1";
           };
         };
 

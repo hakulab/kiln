@@ -71,7 +71,7 @@ swc_html_ast = "28"
 swc_html_codegen = "29"
 swc_html_minifier = { version = "65", default-features = false, features = ["custom-css-minifier"] }
 swc_html_parser = "28"
-syntect = { version = "5", default-features = false, features = ["html", "regex-onig"] }
+syntect = { version = "5", default-features = false, features = ["html", "regex-fancy"] }
 tempfile = "3"
 tokio = { version = "1", features = ["fs", "macros", "rt-multi-thread", "signal", "sync", "time"] }
 tokio-tungstenite = "0.30"
@@ -84,7 +84,7 @@ tracing-subscriber = { version = "0.3", default-features = false, features = [
   "env-filter",
   "ansi",
 ] }
-two-face = "0.5"
+two-face = { version = "0.5", default-features = false, features = ["syntect-fancy"] }
 unicase = "2"
 unicode-width = "0.2"
 url = "2"
