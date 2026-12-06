@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-06
+
+### Changed
+
+- _(highlight)_ Switch syntax highlighting from Oniguruma to pure-Rust `fancy-regex` (`two-face` `syntect-fancy`), dropping the `oniguruma` C dependency so base builds no longer link any C dynamic libraries. Four Oniguruma-only syntaxes are no longer bundled (`ARM Assembly`, `JavaScript (Babel)`/`jsx`, `PowerShell`, and `Salt State SLS`). ([#349](https://github.com/hakulab/kiln/pull/349))
+- _(deps)_ Raise the minimum supported Rust version for source builds from 1.91 to 1.95 for `par-iter` 2.0.1. ([#347](https://github.com/hakulab/kiln/pull/347))
+- _(nix)_ Build the Nix package with the nixpkgs Rust toolchain and update the flake to `nixos-26.11`. ([#331](https://github.com/hakulab/kiln/pull/331), [#346](https://github.com/hakulab/kiln/pull/346))
+
+[1.1.0]: https://github.com/hakulab/kiln/compare/v1.0.1...v1.1.0
+
 ## [1.0.1] - 2026-11-25
 
 ### Fixed
