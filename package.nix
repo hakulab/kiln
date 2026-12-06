@@ -5,7 +5,6 @@
   dav1d,
   git,
   makeWrapper,
-  oniguruma,
   pagefind,
   pkg-config,
   rustPlatform,
@@ -29,13 +28,8 @@ rustPlatform.buildRustPackage {
 
   buildFeatures = lib.optional avifSupport "avif";
 
-  nativeBuildInputs = [
-    makeWrapper
-    pkg-config
-  ];
-  buildInputs = [ oniguruma ] ++ lib.optional avifSupport dav1d;
-
-  env.RUSTONIG_SYSTEM_LIBONIG = "1";
+  nativeBuildInputs = [ makeWrapper ] ++ lib.optional avifSupport pkg-config;
+  buildInputs = lib.optional avifSupport dav1d;
 
   nativeCheckInputs = [
     cssCompiler
