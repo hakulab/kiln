@@ -14,7 +14,7 @@
   # Inputs
   # ------------------------------------------------------------------------------------------------
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
@@ -112,14 +112,18 @@
               cargo-llvm-cov
               dav1d
               git-cliff
+              oniguruma
               pagefind
               pkg-config
             ])
-            ++ pkgs.lib.optional pkgs.stdenv.isDarwin pkgs.libiconv;
+            ++ pkgs.lib.optional pkgs.stdenv.hostPlatform.isDarwin pkgs.libiconv;
 
             inputsFrom = [ preCommit ];
 
-            env.RUST_BACKTRACE = "1";
+            env = {
+              RUST_BACKTRACE = "1";
+              RUSTONIG_SYSTEM_LIBONIG = "1";
+            };
           };
 
           msrv = pkgs.mkShell {
@@ -130,8 +134,11 @@
             ]
             ++ (with pkgs; [
               dav1d
+              oniguruma
               pkg-config
             ]);
+
+            env.RUSTONIG_SYSTEM_LIBONIG = "1";
           };
         };
 
