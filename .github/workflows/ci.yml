@@ -58,6 +58,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           cmd-format: nix develop -c {0}
+          key: ${{ hashFiles('flake.lock') }}
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Run base clippy
