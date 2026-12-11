@@ -87,11 +87,7 @@ pub(crate) fn copy_directory(
         if entry.path_is_symlink() {
             validate_source_link(entry.path(), &destination)?;
         }
-        let relative = entry
-            .path()
-            .strip_prefix(src)
-            .expect("walkdir yields paths under its root");
-        let target = dest.join(relative);
+        let target = dest.join(entry.relative_path());
         if entry.file_type().is_dir() {
             fs::create_dir_all(&target)
                 .with_context(|| format!("failed to create directory {}", target.display()))?;
@@ -108,7 +104,7 @@ pub(crate) fn copy_directory(
 pub(crate) fn walk_directory<'a>(
     src: &Path,
     include: &'a impl Fn(&Path) -> bool,
-) -> impl Iterator<Item = walkdir::Result<walkdir::DirEntry>> + 'a {
+) -> impl Iterator<Item = Result<walkdir::DirEntry, walkdir::Error>> + 'a {
     WalkDir::new(src)
         .follow_links(true)
         .into_iter()

@@ -451,7 +451,7 @@ mod tests {
             .into_iter()
             .map(|entry| entry.unwrap())
             .filter(|entry| entry.file_type().is_file())
-            .map(|entry| entry.path().strip_prefix(&output).unwrap().to_owned())
+            .map(|entry| entry.relative_path().to_owned())
             .collect();
         files.sort();
         let mut published: Vec<_> = expected.into_iter().map(|(_, path)| path).collect();
