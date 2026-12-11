@@ -97,7 +97,7 @@ pub(crate) fn fingerprinted_manifest(
         .into_iter()
         .map(Result::unwrap)
         .filter(|entry| entry.file_type().is_file())
-        .map(|entry| entry.path().strip_prefix(output_dir).unwrap().to_owned())
+        .map(|entry| entry.relative_path().to_owned())
         .collect();
     let mut manifest = StaticAssetManifest::new(files.iter().map(|path| (path, path)));
     for path in files.iter().filter(|path| hash(path)) {

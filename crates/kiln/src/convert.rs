@@ -105,7 +105,7 @@ fn plan_tree(
             continue;
         }
 
-        let relative = entry.path().strip_prefix(source)?;
+        let relative = entry.relative_path();
         let destination = if markdown
             && is_markdown(relative)
             && relative.file_stem().is_some_and(|stem| stem == "_index")
