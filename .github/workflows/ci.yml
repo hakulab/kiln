@@ -14,7 +14,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CACHIX_NAME: hakula
   CARGO_TERM_COLOR: always
 
 defaults:
@@ -23,25 +22,27 @@ defaults:
 
 jobs:
   nix:
-    uses: hakulab/devkit/.github/workflows/nix.yml@v6
-    secrets:
-      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: hakulab/devkit/.github/workflows/nix.yml@v7
 
   rust:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/rust.yml@v6
+    uses: hakulab/devkit/.github/workflows/rust.yml@v7
     with:
       all_features: true
       msrv: true
-    secrets:
-      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
   variants:
     name: Variant Check (Linux)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Checkout
@@ -50,9 +51,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: hakulab/devkit/.github/actions/setup-nix@v6
-        with:
-          cachix_auth_token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        uses: hakulab/devkit/.github/actions/setup-nix@v7
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
@@ -86,14 +85,17 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [nix, rust, variants]
     runs-on: ${{ matrix.platform.runner }}
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
         platform:
           - runner: ubuntu-latest
-            cachix_pin: kiln-main-x86_64-linux
+            pin_name: kiln-main-x86_64-linux
           - runner: macos-latest
-            cachix_pin: kiln-main-aarch64-darwin
+            pin_name: kiln-main-aarch64-darwin
     concurrency:
       group: kiln-main-pin-${{ matrix.platform.runner }}
       queue: max
@@ -104,20 +106,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Nix
-        uses: hakulab/devkit/.github/actions/setup-nix@v6
-
-      - name: Restore build from cache
-        run: |
-          nix build .#kiln \
-            --no-link \
-            --max-jobs 0 \
-            --print-build-logs
-
-      - name: Pin current main build
-        env:
-          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          CACHIX_PIN: ${{ matrix.platform.cachix_pin }}
+      - name: Check current main commit
+        id: check-main
         run: |
           set -euo pipefail
 
@@ -125,10 +115,23 @@ jobs:
           test -n "$main_sha"
           if [ "$GITHUB_SHA" != "$main_sha" ]; then
             echo "Skipping the pin for an older main commit."
+            echo "is_current=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          echo "is_current=true" >> "$GITHUB_OUTPUT"
 
-          cachix pin "$CACHIX_NAME" "$CACHIX_PIN" "$(nix path-info .#kiln)" --keep-revisions 2
+      - name: Set up Nix
+        id: nix
+        if: steps.check-main.outputs.is_current == 'true'
+        uses: hakulab/devkit/.github/actions/setup-nix@v7
+
+      - name: Pin current main build
+        if: steps.check-main.outputs.is_current == 'true'
+        uses: hakulab/devkit/.github/actions/niks3-pin@v7
+        with:
+          pins: '{"${{ matrix.platform.pin_name }}": ".#kiln.out"}'
+          niks3_bin: ${{ steps.nix.outputs.niks3_binary_dir }}/niks3
+          auth_token_script: ${{ steps.nix.outputs.niks3_auth_token_script }}
 
   result:
     name: CI Result
@@ -141,4 +144,4 @@ jobs:
 
     steps:
       - name: Check results
-        uses: hakulab/devkit/.github/actions/ci-result@v6
+        uses: hakulab/devkit/.github/actions/ci-result@v7

@@ -101,7 +101,7 @@ nix run github:hakulab/kiln -- build     # one-shot
 nix profile install github:hakulab/kiln  # install to user profile
 ```
 
-The flake offers the `hakula` Cachix cache for prebuilt packages. Nix prompts for trust interactively. For noninteractive use, verify the cache key before passing `--accept-flake-config`.
+The flake offers the `cache.hakula.xyz` binary cache for prebuilt packages. Nix prompts for trust interactively. For noninteractive use, verify the cache key before passing `--accept-flake-config`.
 
 To use this cache from another flake, configure it in that flake or your Nix installation.
 
