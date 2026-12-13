@@ -305,6 +305,7 @@ jobs:
 
   pin:
     needs: publish
+    permissions:
+      contents: read
+      id-token: write
     uses: hakulab/devkit/.github/workflows/nix-cache.yml@v7
-    secrets:
-      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}

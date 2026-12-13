@@ -1,6 +1,5 @@
 apfs
 btrfs
-cachix
 clippy
 cmark
 deque
@@ -26,6 +25,7 @@ libiconv
 lqip
 luma
 msrv
+niks3
 nixfmt
 nixos
 nixpkgs
