@@ -63,7 +63,7 @@ jobs:
           git -C base checkout --detach FETCH_HEAD
 
       - name: Set up Nix
-        uses: hakulab/devkit/.github/actions/setup-nix@v7
+        uses: hakulab/devkit/.github/actions/setup-nix@v8
 
       - name: Cache benchmark builds
         uses: Swatinem/rust-cache@v2
