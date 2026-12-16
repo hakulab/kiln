@@ -3,23 +3,14 @@ name: Release
 on:
   push:
     tags: ['v[0-9]+.*']
-  pull_request:
-    paths:
-      - .github/actions/setup-avif/**
-      - .github/workflows/release.yml
-      - Cargo.lock
-      - Cargo.toml
-      - crates/kiln/Cargo.toml
-      - npm/**
-      - rust-toolchain.toml
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
@@ -39,7 +30,7 @@ jobs:
       contents: read
     steps:
       - name: Wait for CI
-        uses: hakulab/devkit/.github/actions/tagged-ci@v7
+        uses: hakulab/devkit/.github/actions/tagged-ci@v8
 
   build:
     name: Build (${{ matrix.platform.target }}, ${{ matrix.variant.name }})
@@ -228,7 +219,7 @@ jobs:
           merge-multiple: true
 
       - name: Publish release
-        uses: hakulab/devkit/.github/actions/publish-release@v7
+        uses: hakulab/devkit/.github/actions/publish-release@v8
         with:
           assets: |
             release-assets/kiln-aarch64-apple-darwin.tar.gz
@@ -295,7 +286,7 @@ jobs:
         && needs.publish.result == 'success'
         && (needs.publish-npm.result == 'success' || needs.publish-npm.result == 'skipped')
       }}
-    uses: hakulab/devkit/.github/workflows/homebrew.yml@v7
+    uses: hakulab/devkit/.github/workflows/homebrew.yml@v8
     with:
       formula: kiln
       tap-repository: homebrew-tap
@@ -308,4 +299,4 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/nix-cache.yml@v7
+    uses: hakulab/devkit/.github/workflows/nix-cache.yml@v8
