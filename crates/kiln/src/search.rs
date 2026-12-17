@@ -25,6 +25,7 @@ pub(crate) fn run_pagefind(output_dir: &Path, binary: Option<&str>) -> Result<()
         })?;
 
     if !output.status.success() {
+        let status = output.status;
         let stderr = String::from_utf8_lossy(&output.stderr);
         let stdout = String::from_utf8_lossy(&output.stdout);
         let msg = formatdoc! {"
@@ -33,8 +34,7 @@ pub(crate) fn run_pagefind(output_dir: &Path, binary: Option<&str>) -> Result<()
             stdout:
             {stdout}
             stderr:
-            {stderr}",
-            status = output.status,
+            {stderr}"
         };
         bail!(msg);
     }

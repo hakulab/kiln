@@ -630,7 +630,7 @@ mod tests {
         tokio::select! {
             result = server => {
                 result.context("server task panicked")??;
-                anyhow::bail!("server stopped before responding");
+                bail!("server stopped before responding");
             }
             result = tokio::time::timeout(Duration::from_secs(5), async {
                 loop {

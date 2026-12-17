@@ -293,8 +293,8 @@ mod tests {
         let outer = tempfile::tempdir().unwrap();
         let root = outer.path().join("project");
         fs::create_dir(&root).unwrap();
-        std::os::unix::fs::symlink(&root, root.join("root-link")).unwrap();
-        std::os::unix::fs::symlink(outer.path(), root.join("ancestor-link")).unwrap();
+        symlink(&root, root.join("root-link")).unwrap();
+        symlink(outer.path(), root.join("ancestor-link")).unwrap();
 
         for output_dir in ["root-link", "ancestor-link"] {
             let err = output_dir_for(&root, output_dir).unwrap_err().to_string();
@@ -312,12 +312,12 @@ mod tests {
         let external = tempfile::tempdir().unwrap();
         fs::create_dir_all(root.path().join("content/posts/example")).unwrap();
         fs::write(external.path().join("image.png"), "original").unwrap();
-        std::os::unix::fs::symlink(
+        symlink(
             external.path(),
             root.path().join("content/posts/example/images"),
         )
         .unwrap();
-        std::os::unix::fs::symlink(root.path().join("content"), root.path().join("alias")).unwrap();
+        symlink(root.path().join("content"), root.path().join("alias")).unwrap();
 
         for output in [
             external.path().to_owned(),

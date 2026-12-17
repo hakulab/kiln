@@ -173,8 +173,6 @@ fn create_parent(path: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     #[cfg(target_os = "linux")]
-    use std::ffi::OsStr;
-    #[cfg(target_os = "linux")]
     use std::os::unix::ffi::OsStrExt as _;
     use std::os::unix::fs::{PermissionsExt as _, symlink};
 
