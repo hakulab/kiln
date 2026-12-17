@@ -1306,14 +1306,16 @@ mod tests {
             a <!--p-x-->
             <!--p-1-->
             <!--p-0-->
-            b"};
+            b"
+        };
         assert_eq!(
             restore_directives(html, "<!--p-", &["F\n".to_owned()]),
             indoc! {"
                 a <!--p-x-->
                 <!--p-1-->
                 F
-                b"}
+                b"
+            }
         );
     }
 

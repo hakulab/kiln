@@ -190,6 +190,7 @@ mod tests {
     use indoc::{formatdoc, indoc};
 
     use super::*;
+    use crate::test_utils::PermissionGuard;
 
     // ── convert ──
 
@@ -510,8 +511,6 @@ mod tests {
 
     #[test]
     fn reports_unreadable_assets() {
-        use crate::test_utils::PermissionGuard;
-
         let dir = tempfile::tempdir().unwrap();
         let root = fs::canonicalize(dir.path()).unwrap();
         let source = root.join("source");

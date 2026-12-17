@@ -146,7 +146,8 @@ mod tests {
             r#"![Alt](photo.png "A ( B")"#,
             indoc! {"
                 ![Alt
-                text](photo.png)"},
+                text](photo.png)"
+            },
         ] {
             let input = format!("{image}{{width=80}}");
             let (cleaned, attrs) = extract_image_attrs(&input);

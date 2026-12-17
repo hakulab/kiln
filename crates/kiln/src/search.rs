@@ -20,10 +20,12 @@ pub(crate) fn run_pagefind(output_dir: &Path, binary: Option<&str>) -> Result<()
                   npm install -g pagefind
                   cargo install pagefind --features extended
 
-                See https://pagefind.app/docs/installation/ for details."}
+                See https://pagefind.app/docs/installation/ for details."
+            }
         })?;
 
     if !output.status.success() {
+        let status = output.status;
         let stderr = String::from_utf8_lossy(&output.stderr);
         let stdout = String::from_utf8_lossy(&output.stdout);
         let msg = formatdoc! {"
@@ -32,8 +34,7 @@ pub(crate) fn run_pagefind(output_dir: &Path, binary: Option<&str>) -> Result<()
             stdout:
             {stdout}
             stderr:
-            {stderr}",
-            status = output.status,
+            {stderr}"
         };
         bail!(msg);
     }

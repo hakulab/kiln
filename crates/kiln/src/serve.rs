@@ -7,7 +7,7 @@ use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use axum::Router;
 use axum::body::Body;
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
@@ -183,7 +183,7 @@ async fn watch_loop(
             Err(e) => eprintln!("Rebuild task panicked: {e}"),
         }
     }
-    anyhow::bail!("file watcher stopped delivering events")
+    bail!("file watcher stopped delivering events")
 }
 
 /// Classifies a watcher event against the current watch plan, logging backend errors.
@@ -630,7 +630,7 @@ mod tests {
         tokio::select! {
             result = server => {
                 result.context("server task panicked")??;
-                anyhow::bail!("server stopped before responding");
+                bail!("server stopped before responding");
             }
             result = tokio::time::timeout(Duration::from_secs(5), async {
                 loop {

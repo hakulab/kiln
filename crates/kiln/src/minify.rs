@@ -11,7 +11,7 @@ use std::ops::AddAssign;
 use std::path::Path;
 use std::sync::LazyLock;
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, anyhow};
 use lightningcss::stylesheet::{
     MinifyOptions, ParserOptions, PrinterOptions, StyleAttribute, StyleSheet,
 };
@@ -147,7 +147,7 @@ fn minify_matching(output_dir: &Path, include: impl Fn(AssetKind) -> bool) -> Re
 
     let pool = WORKER_POOL
         .as_ref()
-        .map_err(|error| anyhow::anyhow!("failed to start minification threads: {error}"))?;
+        .map_err(|error| anyhow!("failed to start minification threads: {error}"))?;
     let results: Vec<Result<MinifyStats>> = pool.install(|| {
         files
             .par_iter()

@@ -251,7 +251,11 @@ fn content_fingerprint(bytes: &[u8]) -> String {
 
 #[cfg(test)]
 mod tests {
-    use std::os::unix::fs::PermissionsExt;
+    #[cfg(target_os = "linux")]
+    use std::ffi::OsStr;
+    #[cfg(target_os = "linux")]
+    use std::os::unix::ffi::OsStrExt as _;
+    use std::os::unix::fs::PermissionsExt as _;
 
     use super::*;
 
@@ -341,9 +345,6 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[test]
     fn rejects_non_utf8_stem() {
-        use std::ffi::OsStr;
-        use std::os::unix::ffi::OsStrExt;
-
         let dir = tempfile::tempdir().unwrap();
         let path = Path::new(OsStr::from_bytes(b"\xff\xfe.css"));
         fs::write(dir.path().join(path), "abc").unwrap();

@@ -68,6 +68,7 @@
         preCommit = dk.preCommit {
           src = ./.;
           hooks = {
+            # Rust
             clippy = {
               enable = true;
               packageOverrides = {
@@ -76,10 +77,7 @@
               };
               settings.extraArgs = "--locked --all-targets --all-features";
             };
-
-            markdownlint-cli2.settings.configPath = ".markdownlint-cli2.jsonc";
-            prettier.enable = true;
-
+            rust-conventions.enable = true;
             rustfmt = {
               enable = true;
               packageOverrides = {
@@ -88,9 +86,14 @@
               };
             };
 
+            # Config
+            markdownlint-cli2.settings.configPath = ".markdownlint-cli2.jsonc";
+            prettier.enable = true;
+            taplo.enable = true;
+
+            # Shell
             shellcheck.enable = true;
             shfmt.enable = true;
-            taplo.enable = true;
           };
         };
 

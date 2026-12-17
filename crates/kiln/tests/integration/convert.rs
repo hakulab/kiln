@@ -133,9 +133,8 @@ fn convert_malformed_frontmatter_without_output_file_returns_error() {
     for content in [
         indoc! {"
             ---
-            title: Missing close
-        "}
-        .trim_end(),
+            title: Missing close"
+        },
         indoc! {"
             ---broken
             title: Invalid opening

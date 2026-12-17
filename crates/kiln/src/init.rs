@@ -103,6 +103,7 @@ pub fn init_theme(root: &Path, name: &str) -> Result<()> {
 mod tests {
     use super::*;
     use crate::i18n::{I18n, Language};
+    use crate::test_utils::PermissionGuard;
 
     // ── init_theme ──
 
@@ -172,8 +173,6 @@ mod tests {
 
     #[test]
     fn reports_unwritable_root() {
-        use crate::test_utils::PermissionGuard;
-
         let root = tempfile::tempdir().unwrap();
         let _guard = PermissionGuard::restrict(root.path(), 0o555);
 

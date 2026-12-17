@@ -172,7 +172,9 @@ fn create_parent(path: &Path) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use std::os::unix::fs::symlink;
+    #[cfg(target_os = "linux")]
+    use std::os::unix::ffi::OsStrExt as _;
+    use std::os::unix::fs::{PermissionsExt as _, symlink};
 
     use super::*;
     use crate::test_utils::PermissionGuard;
@@ -482,9 +484,6 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[test]
     fn copies_files_with_non_utf8_names() {
-        use std::ffi::OsStr;
-        use std::os::unix::ffi::OsStrExt;
-
         let dir = tempfile::tempdir().unwrap();
         let src = dir.path().join("static");
         let dest = dir.path().join("public");
@@ -558,8 +557,6 @@ mod tests {
 
     #[test]
     fn preserves_permissions() {
-        use std::os::unix::fs::PermissionsExt;
-
         let dir = tempfile::tempdir().unwrap();
         let src = dir.path().join("source.txt");
         let dest = dir.path().join("dest.txt");
