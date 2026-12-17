@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::thread;
 
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Result, anyhow, bail};
 use lightningcss::bundler::{Bundler, FileProvider, ResolveResult, SourceProvider};
 use lightningcss::dependencies::{Dependency, DependencyOptions};
 use lightningcss::stylesheet::{ParserOptions, PrinterOptions, StyleSheet};
@@ -351,7 +351,7 @@ fn css_string(value: &str) -> Result<String> {
 
 /// Converts a lightningcss error, which may borrow the parsed source, into an owned error.
 fn css_error(error: impl Display) -> anyhow::Error {
-    anyhow::anyhow!("{error}")
+    anyhow!("{error}")
 }
 
 #[cfg(test)]

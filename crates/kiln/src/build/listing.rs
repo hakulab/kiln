@@ -200,6 +200,7 @@ pub(super) fn prepared_page(
 #[cfg(test)]
 mod tests {
     use std::collections::BTreeMap;
+    use std::fs;
     use std::path::{Path, PathBuf};
     use std::sync::LazyLock;
 
@@ -371,8 +372,6 @@ mod tests {
 
     #[test]
     fn stamps_featured_image_dimensions_and_lqip() {
-        use std::fs;
-
         let dir = tempfile::tempdir().unwrap();
         let bundle = dir.path().join("posts/foo");
         fs::create_dir_all(&bundle).unwrap();

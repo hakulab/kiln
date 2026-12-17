@@ -20,7 +20,8 @@ pub(crate) fn run_pagefind(output_dir: &Path, binary: Option<&str>) -> Result<()
                   npm install -g pagefind
                   cargo install pagefind --features extended
 
-                See https://pagefind.app/docs/installation/ for details."}
+                See https://pagefind.app/docs/installation/ for details."
+            }
         })?;
 
     if !output.status.success() {

@@ -133,6 +133,8 @@ pub(crate) fn canonicalize_via_parent(path: &Path) -> Result<PathBuf> {
 
 #[cfg(test)]
 mod tests {
+    use std::os::unix::fs::symlink;
+
     use super::*;
 
     // ── resolve_output_dir ──
@@ -336,8 +338,6 @@ mod tests {
 
     #[test]
     fn linked_theme_protects_inputs_and_metadata() {
-        use std::os::unix::fs::symlink;
-
         let theme = tempfile::tempdir().unwrap();
         let external_site = tempfile::tempdir().unwrap();
         let linked_assets = tempfile::tempdir().unwrap();

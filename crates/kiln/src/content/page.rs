@@ -209,6 +209,9 @@ fn strip_markdown(full_text: &str, summary_end: usize) -> String {
 
 #[cfg(test)]
 mod tests {
+    use std::ffi::OsStr;
+    use std::os::unix::ffi::OsStrExt as _;
+
     use indoc::indoc;
 
     use super::*;
@@ -345,9 +348,6 @@ mod tests {
 
     #[test]
     fn reports_non_utf8_section() {
-        use std::ffi::OsStr;
-        use std::os::unix::ffi::OsStrExt;
-
         let root = tempfile::tempdir().unwrap();
         let content_dir = root.path().join("content");
         let path = content_dir
@@ -491,9 +491,6 @@ mod tests {
 
     #[test]
     fn rejects_non_utf8_section() {
-        use std::ffi::OsStr;
-        use std::os::unix::ffi::OsStrExt;
-
         let path = Path::new("posts")
             .join(OsStr::from_bytes(&[0xff]))
             .join("hello.md");
