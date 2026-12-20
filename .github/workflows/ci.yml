@@ -26,6 +26,8 @@ jobs:
       contents: read
       id-token: write
     uses: hakulab/devkit/.github/workflows/nix.yml@v9
+    with:
+      macos: non-pr
 
   rust:
     permissions:
@@ -34,6 +36,7 @@ jobs:
     uses: hakulab/devkit/.github/workflows/rust.yml@v9
     with:
       all_features: true
+      macos: non-pr
       msrv: true
 
   variants:
