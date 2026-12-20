@@ -25,13 +25,13 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/nix.yml@v8
+    uses: hakulab/devkit/.github/workflows/nix.yml@v9
 
   rust:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/rust.yml@v8
+    uses: hakulab/devkit/.github/workflows/rust.yml@v9
     with:
       all_features: true
       msrv: true
@@ -51,7 +51,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: hakulab/devkit/.github/actions/setup-nix@v8
+        uses: hakulab/devkit/.github/actions/setup-nix@v9
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
@@ -123,11 +123,11 @@ jobs:
       - name: Set up Nix
         id: nix
         if: steps.check-main.outputs.is_current == 'true'
-        uses: hakulab/devkit/.github/actions/setup-nix@v8
+        uses: hakulab/devkit/.github/actions/setup-nix@v9
 
       - name: Pin current main build
         if: steps.check-main.outputs.is_current == 'true'
-        uses: hakulab/devkit/.github/actions/niks3-pin@v8
+        uses: hakulab/devkit/.github/actions/niks3-pin@v9
         with:
           pins: '{"${{ matrix.platform.pin_name }}": ".#kiln.out"}'
           niks3_bin: ${{ steps.nix.outputs.niks3_binary_dir }}/niks3
@@ -144,4 +144,4 @@ jobs:
 
     steps:
       - name: Check results
-        uses: hakulab/devkit/.github/actions/ci-result@v8
+        uses: hakulab/devkit/.github/actions/ci-result@v9
