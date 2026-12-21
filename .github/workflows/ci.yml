@@ -25,7 +25,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/nix.yml@v9
+    uses: hakulab/devkit/.github/workflows/nix.yml@v11
     with:
       macos: non-pr
 
@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/rust.yml@v9
+    uses: hakulab/devkit/.github/workflows/rust.yml@v11
     with:
       all_features: true
       macos: non-pr
@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: hakulab/devkit/.github/actions/setup-nix@v9
+        uses: hakulab/devkit/.github/actions/setup-nix@v11
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
@@ -83,63 +83,10 @@ jobs:
             --bench performance \
             --all-features
 
-  pin-main:
-    name: Pin Main Builds (${{ matrix.platform.runner }})
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [nix, rust, variants]
-    runs-on: ${{ matrix.platform.runner }}
-    permissions:
-      contents: read
-      id-token: write
-    strategy:
-      fail-fast: false
-      matrix:
-        platform:
-          - runner: ubuntu-latest
-            pin_name: kiln-main-x86_64-linux
-          - runner: macos-latest
-            pin_name: kiln-main-aarch64-darwin
-    concurrency:
-      group: kiln-main-pin-${{ matrix.platform.runner }}
-      queue: max
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Check current main commit
-        id: check-main
-        run: |
-          set -euo pipefail
-
-          main_sha=$(git ls-remote origin refs/heads/main | cut -f1)
-          test -n "$main_sha"
-          if [ "$GITHUB_SHA" != "$main_sha" ]; then
-            echo "Skipping the pin for an older main commit."
-            echo "is_current=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "is_current=true" >> "$GITHUB_OUTPUT"
-
-      - name: Set up Nix
-        id: nix
-        if: steps.check-main.outputs.is_current == 'true'
-        uses: hakulab/devkit/.github/actions/setup-nix@v9
-
-      - name: Pin current main build
-        if: steps.check-main.outputs.is_current == 'true'
-        uses: hakulab/devkit/.github/actions/niks3-pin@v9
-        with:
-          pins: '{"${{ matrix.platform.pin_name }}": ".#kiln.out"}'
-          niks3_bin: ${{ steps.nix.outputs.niks3_binary_dir }}/niks3
-          auth_token_script: ${{ steps.nix.outputs.niks3_auth_token_script }}
-
   result:
     name: CI Result
     if: ${{ !cancelled() }}
-    needs: [nix, rust, variants, pin-main]
+    needs: [nix, rust, variants]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -147,4 +94,4 @@ jobs:
 
     steps:
       - name: Check results
-        uses: hakulab/devkit/.github/actions/ci-result@v9
+        uses: hakulab/devkit/.github/actions/ci-result@v11
