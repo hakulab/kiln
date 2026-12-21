@@ -25,7 +25,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/nix.yml@v11
+    uses: hakulab/devkit/.github/workflows/nix.yml@v12
     with:
       macos: non-pr
 
@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: hakulab/devkit/.github/workflows/rust.yml@v11
+    uses: hakulab/devkit/.github/workflows/rust.yml@v12
     with:
       all_features: true
       macos: non-pr
@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: hakulab/devkit/.github/actions/setup-nix@v11
+        uses: hakulab/devkit/.github/actions/setup-nix@v12
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
@@ -94,4 +94,4 @@ jobs:
 
     steps:
       - name: Check results
-        uses: hakulab/devkit/.github/actions/ci-result@v11
+        uses: hakulab/devkit/.github/actions/ci-result@v12
