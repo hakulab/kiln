@@ -3,7 +3,7 @@
 [![CI](https://github.com/hakulab/kiln/actions/workflows/ci.yml/badge.svg)](https://github.com/hakulab/kiln/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/hakulab/kiln/graph/badge.svg)](https://codecov.io/gh/hakulab/kiln)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![WakaTime coding time for kiln](https://wakatime.com/badge/user/f4a35a1f-0e29-4093-a647-e66aad164737/project/f00a4cb5-df90-47ef-82e5-ebc9432a2b05.svg)
+![WakaTime coding time for kiln](https://wakapi.hakula.xyz/api/badge/Hakula/interval:any/project:kiln?label=wakatime)
 
 A static site generator written in Rust for [hakula.xyz](https://hakula.xyz), with CJK-friendly Markdown authoring and customizable themes.
 
