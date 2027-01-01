@@ -22,7 +22,7 @@
     };
 
     devkit = {
-      url = "github:hakulab/devkit/v12";
+      url = "github:hakulab/devkit/v13";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -69,14 +69,6 @@
           src = ./.;
           hooks = {
             # Rust
-            clippy = {
-              enable = true;
-              packageOverrides = {
-                cargo = rustToolchain;
-                clippy = rustToolchain;
-              };
-              settings.extraArgs = "--locked --all-targets --all-features";
-            };
             rust-conventions.enable = true;
             rustfmt = {
               enable = true;

@@ -203,6 +203,7 @@ Run after implementation and before review:
 ```bash
 nix develop -c run-hooks
 cargo build --locked
+cargo clippy --workspace --locked --all-targets --all-features
 cargo llvm-cov --locked --all-features --ignore-filename-regex 'main\.rs'
 cargo test --locked --doc
 ```
